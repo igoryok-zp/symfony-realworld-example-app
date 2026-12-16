@@ -11,8 +11,9 @@ use App\Entity\Tag;
 use App\Repository\FavoriteRepository;
 use App\Repository\TagRepository;
 use App\Utility\Context;
+use Symfony\Contracts\Service\ResetInterface;
 
-class ArticleMapper
+class ArticleMapper implements ResetInterface
 {
     /**
      * @var bool[]
@@ -210,5 +211,12 @@ class ArticleMapper
         $this->loadAuthors($entities);
         $this->tagRepository->loadTags($entities);
         return array_map(fn(Article $entity) => $this->mapEntityToDto($entity), $entities);
+    }
+
+    public function reset(): void
+    {
+        $this->favoriteIds = [];
+        $this->favoriteCounts = [];
+        $this->authors = [];
     }
 }

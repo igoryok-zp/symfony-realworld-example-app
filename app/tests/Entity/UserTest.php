@@ -15,7 +15,8 @@ class UserTest extends TestCase
         $user = new User();
         $this->assertNull($user->getId());
 
-        $this->assertFalse(method_exists($user, 'setId'));
+        $reflection = new \ReflectionClass($user);
+        $this->assertFalse($reflection->hasMethod('setId'));
     }
 
     public function testRoles(): void

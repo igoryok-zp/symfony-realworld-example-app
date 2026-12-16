@@ -9,7 +9,7 @@ use App\Repository\ProfileRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
-/** @SuppressWarnings(PHPMD.ShortVariable) */
+/** @SuppressWarnings("PHPMD.ShortVariable") */
 #[ORM\Entity(repositoryClass: ProfileRepository::class)]
 #[ORM\Table(name: 'profiles')]
 class Profile

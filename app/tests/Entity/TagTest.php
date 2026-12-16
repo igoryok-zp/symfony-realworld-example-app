@@ -15,7 +15,8 @@ class TagTest extends TestCase
         $tag = new Tag();
         $this->assertNull($tag->getId());
 
-        $this->assertFalse(method_exists($tag, 'setId'));
+        $reflection = new \ReflectionClass($tag);
+        $this->assertFalse($reflection->hasMethod('setId'));
     }
 
     public function testCreatedAt(): void

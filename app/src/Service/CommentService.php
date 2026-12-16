@@ -13,6 +13,7 @@ use App\Mapper\CommentMapper;
 use App\Repository\ArticleRepository;
 use App\Repository\CommentRepository;
 use App\Utility\Context;
+use Doctrine\DBAL\LockMode;
 
 class CommentService
 {
@@ -75,7 +76,7 @@ class CommentService
     public function deleteArticleComment(string $slug, int $commentId): void
     {
         $article = $this->findArticle($slug);
-        $comment = $this->commentRepository->find($commentId);
+        $comment = $this->commentRepository->find($commentId, LockMode::NONE);
         if ($comment === null || $comment->getArticle()?->getId() !== $article->getId()) {
             throw new NotFoundException('Comment does not exist');
         }

@@ -11,11 +11,6 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Follower>
- *
- * @method Follower|null find($id, $lockMode = null, $lockVersion = null)
- * @method Follower|null findOneBy(array $criteria, array $orderBy = null)
- * @method Follower[]    findAll()
- * @method Follower[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class FollowerRepository extends ServiceEntityRepository
 {
@@ -26,7 +21,7 @@ class FollowerRepository extends ServiceEntityRepository
 
     public function exists(Profile $profile, Profile $follower): bool
     {
-        return null !== $this->find([
+        return null !== $this->findOneBy([
             'profile' => $profile,
             'follower' => $follower,
         ]);
@@ -45,7 +40,7 @@ class FollowerRepository extends ServiceEntityRepository
 
     public function remove(Profile $profile, Profile $follower): void
     {
-        $entity = $this->find([
+        $entity = $this->findOneBy([
             'profile' => $profile,
             'follower' => $follower,
         ]);

@@ -17,7 +17,7 @@ final class Version20221227190618 extends AbstractMigration
         return '';
     }
 
-    /** @SuppressWarnings(PHPMD.ShortMethodName) */
+    /** @SuppressWarnings("PHPMD.ShortMethodName") */
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs

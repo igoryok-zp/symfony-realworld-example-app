@@ -1,3 +1,6 @@
+includes:
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+
 parameters:
     level: max
     paths:
@@ -6,3 +9,5 @@ parameters:
         - public/
         - src/
         - tests/
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
