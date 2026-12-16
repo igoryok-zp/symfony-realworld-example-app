@@ -7,6 +7,7 @@ namespace App\Tests\Entity;
 use App\Entity\Tag;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 class TagTest extends TestCase
 {
@@ -15,7 +16,7 @@ class TagTest extends TestCase
         $tag = new Tag();
         $this->assertNull($tag->getId());
 
-        $reflection = new \ReflectionClass($tag);
+        $reflection = new ReflectionClass($tag);
         $this->assertFalse($reflection->hasMethod('setId'));
     }
 

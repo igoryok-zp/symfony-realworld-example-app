@@ -7,6 +7,7 @@ namespace App\Tests\Entity;
 use App\Entity\User;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 class UserTest extends TestCase
 {
@@ -15,7 +16,7 @@ class UserTest extends TestCase
         $user = new User();
         $this->assertNull($user->getId());
 
-        $reflection = new \ReflectionClass($user);
+        $reflection = new ReflectionClass($user);
         $this->assertFalse($reflection->hasMethod('setId'));
     }
 

@@ -70,7 +70,7 @@ class CommentServiceTest extends ServiceTestCase
     /**
      * @return mixed[]
      */
-    public static function deleteArticleCommentExceptionDataProvider(): array
+    public static function deleteCommentExceptionDataProvider(): array
     {
         return [[
             'article-2',
@@ -90,15 +90,15 @@ class CommentServiceTest extends ServiceTestCase
     }
 
     /**
-     * @dataProvider deleteArticleCommentExceptionDataProvider
+     * @dataProvider deleteCommentExceptionDataProvider
      * @param string $slug
      * @param integer $commentId
      * @param class-string<Throwable> $exception
      * @param integer|null $contextUserId
      * @return void
      */
-    #[DataProvider('deleteArticleCommentExceptionDataProvider')]
-    public function testDeleteArticleCommentException(
+    #[DataProvider('deleteCommentExceptionDataProvider')]
+    public function testDeleteCommentException(
         string $slug,
         int $commentId,
         string $exception,
