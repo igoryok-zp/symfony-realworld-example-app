@@ -12,7 +12,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/** @SuppressWarnings(PHPMD.ShortVariable) */
+/** @SuppressWarnings("PHPMD.ShortVariable") */
 final class CommentDto
 {
     #[Groups([

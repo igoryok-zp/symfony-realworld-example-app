@@ -117,9 +117,7 @@ final class Comment
      */
     #[ApiProperty(
         nativeType: new CollectionType(
-            // @phpstan-ignore argument.type
             new GenericType(
-                // @phpstan-ignore argument.type
                 new BuiltinType(TypeIdentifier::ARRAY),
                 new BuiltinType(TypeIdentifier::INT),
                 new ObjectType(CommentDto::class),

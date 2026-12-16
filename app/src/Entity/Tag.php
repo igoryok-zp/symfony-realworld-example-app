@@ -9,7 +9,7 @@ use App\Repository\TagRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
-/** @SuppressWarnings(PHPMD.ShortVariable) */
+/** @SuppressWarnings("PHPMD.ShortVariable") */
 #[ORM\Entity(repositoryClass: TagRepository::class)]
 #[ORM\Table(name: 'tags')]
 class Tag

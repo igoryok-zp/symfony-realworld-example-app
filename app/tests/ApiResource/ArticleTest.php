@@ -7,6 +7,13 @@ namespace App\Tests\ApiResource;
 use App\ApiResource\Article;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+/**
+ * @phpstan-type ArticleDto array{
+ *     author: array{username: mixed},
+ *     favorited: mixed,
+ *     tagList: mixed
+ * }
+ */
 class ArticleTest extends ApiResourceTestCase
 {
     protected static function assertMatchesArticleJsonSchema(string $operationName): void
@@ -200,7 +207,11 @@ class ArticleTest extends ApiResourceTestCase
     }
 
     /**
-     * @return mixed[]
+     * @return array<int, array{
+     *     0: string,
+     *     1: \Closure(int, ArticleDto[]): void,
+     *     2?: \Closure(): string
+     * }>
      */
     public static function listDataProvider(): array
     {
@@ -209,26 +220,30 @@ class ArticleTest extends ApiResourceTestCase
         $tag = 'tag1';
         return [[
             '',
-            function ($count, $articles) {
+            static function (int $count, array $articles): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(9, $count);
                 static::assertCount(9, $articles);
             }
         ], [
             'limit=' . $limit,
-            function ($count, $articles) use ($limit) {
+            static function (int $count, array $articles) use ($limit): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(9, $count);
                 static::assertCount($limit, $articles);
             }
         ], [
             'author=' . $author,
-            function ($count, $articles) use ($author) {
+            static function (int $count, array $articles) use ($author): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(1, $count);
                 static::assertCount(1, $articles);
                 static::assertEquals($author, $articles[0]['author']['username']);
             }
         ], [
             'favorited=user2',
-            function ($count, $articles) {
+            static function (int $count, array $articles): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(1, $count);
                 static::assertCount(1, $articles);
                 static::assertEquals(true, $articles[0]['favorited']);
@@ -236,14 +251,16 @@ class ArticleTest extends ApiResourceTestCase
             fn () => static::getToken('user2@app.test', 'pswd2')
         ], [
             'tag=' . $tag,
-            function ($count, $articles) use ($tag) {
+            static function (int $count, array $articles) use ($tag): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(1, $count);
                 static::assertCount(1, $articles);
                 static::assertEquals([$tag], $articles[0]['tagList']);
             }
         ], [
             'author=' . $author . '&favorited=user2&tag=' . $tag . '&limit=' . $limit,
-            function ($count, $articles) use ($author, $tag, $limit) {
+            static function (int $count, array $articles) use ($author, $tag, $limit): void {
+                /** @var ArticleDto[] $articles */
                 static::assertEquals(1, $count);
                 static::assertCount($limit, $articles);
                 static::assertEquals($author, $articles[0]['author']['username']);
@@ -254,12 +271,21 @@ class ArticleTest extends ApiResourceTestCase
         ]];
     }
 
+    /**
+     * @param \Closure(int, ArticleDto[]): void $assertFunc
+     * @param \Closure(): string|null $tokenProvider
+     */
     #[DataProvider('listDataProvider')]
-    public function testList(string $query, callable $assertFunc, ?callable $tokenProvider = null): void
-    {
+    public function testList(
+        string $query,
+        \Closure $assertFunc,
+        ?\Closure $tokenProvider = null,
+    ): void {
         /** @var string */
         $token = $tokenProvider !== null ? call_user_func($tokenProvider) : '';
 
+        /** @var int $count */
+        /** @var ArticleDto[] $articles */
         [$count, $articles] = $this->requestArticles(
             'GET',
             query: $query,
@@ -268,6 +294,6 @@ class ArticleTest extends ApiResourceTestCase
 
         $this->assertMatchesArticleJsonSchema('list');
 
-        call_user_func($assertFunc, $count, $articles);
+        $assertFunc($count, $articles);
     }
 }

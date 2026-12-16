@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\ApiResource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase as ApiPlatformApiTestCase;
+use ApiPlatform\Test\ApiTestCase as ApiPlatformApiTestCase;
 
 class ApiResourceTestCase extends ApiPlatformApiTestCase
 {

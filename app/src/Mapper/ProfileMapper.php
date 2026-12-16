@@ -8,8 +8,9 @@ use App\Dto\ProfileDto;
 use App\Entity\Profile;
 use App\Repository\FollowerRepository;
 use App\Utility\Context;
+use Symfony\Contracts\Service\ResetInterface;
 
-class ProfileMapper
+class ProfileMapper implements ResetInterface
 {
     /**
      * @var bool[]
@@ -77,5 +78,10 @@ class ProfileMapper
     {
         $this->loadFollowings($entities);
         return array_map(fn (Profile $entity) => $this->mapEntityToDto($entity), $entities);
+    }
+
+    public function reset(): void
+    {
+        $this->followings = [];
     }
 }

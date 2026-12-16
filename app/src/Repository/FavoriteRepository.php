@@ -12,12 +12,6 @@ use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @extends ServiceEntityRepository<Favorite>
- *
- * @method int           countByArticle(Article $article)
- * @method Favorite|null find($id, $lockMode = null, $lockVersion = null)
- * @method Favorite|null findOneBy(array $criteria, array $orderBy = null)
- * @method Favorite[]    findAll()
- * @method Favorite[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class FavoriteRepository extends ServiceEntityRepository
 {
@@ -28,7 +22,7 @@ class FavoriteRepository extends ServiceEntityRepository
 
     public function exists(Article $article, Profile $profile): bool
     {
-        return null !== $this->find([
+        return null !== $this->findOneBy([
             'article' => $article,
             'profile' => $profile,
         ]);
@@ -47,7 +41,7 @@ class FavoriteRepository extends ServiceEntityRepository
 
     public function remove(Article $article, Profile $profile): void
     {
-        $entity = $this->find([
+        $entity = $this->findOneBy([
             'article' => $article,
             'profile' => $profile,
         ]);
@@ -89,6 +83,7 @@ class FavoriteRepository extends ServiceEntityRepository
                 'IDENTITY(f.article) AS id',
                 $queryBuilder->expr()->count('IDENTITY(f.profile)') . ' AS qty',
             );
+            /** @var list<array{id: int, qty: int}> */
             $counts = $queryBuilder->getQuery()->getScalarResult();
             $result = array_combine(
                 array_column($counts, 'id'),

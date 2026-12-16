@@ -36,7 +36,7 @@ class UserRepositoryTest extends KernelTestCase
 
     public function testUpgradePasswordSave(): void
     {
-        /** @var User */
+        /** @var User|null */
         $user = $this->userRepository->find(1);
         $this->assertNotNull($user);
 
